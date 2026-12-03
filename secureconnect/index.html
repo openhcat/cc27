@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoolCloud SecureConnect</title>
+    <meta name="description" content="CoolCloud SecureConnect — the Enterprise tunnel client for CoolCloud." />
+    <link rel="icon" href="/brand/mark.webp" type="image/webp" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07111c;
+        --surface: rgba(255, 255, 255, 0.04);
+        --line: rgba(170, 205, 235, 0.16);
+        --text: #eef5fb;
+        --muted: #8fa7bd;
+        --accent: #3b82f6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(90% 70% at 80% 0%, rgba(37, 99, 235, 0.2), transparent 60%),
+          linear-gradient(180deg, #07111c, #050b12);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+      main { width: min(860px, calc(100% - 40px)); margin: 0 auto; padding: 54px 0 70px; }
+      header { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+      header img { width: 40px; height: 40px; border-radius: 10px; background: #fff; object-fit: contain; }
+      header b { font-size: 14px; letter-spacing: -0.02em; }
+      header span { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+      .kicker { color: #8fb7ff; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+      h1 { margin: 10px 0 12px; font-size: clamp(32px, 6vw, 52px); line-height: 1.02; letter-spacing: -0.05em; font-weight: 650; }
+      h1 em { font-style: normal; color: #7ea9ff; }
+      .lede { max-width: 62ch; margin: 0 0 30px; color: #b9cada; font-size: 15px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 44px; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; text-decoration: none; }
+      .btn.primary { background: var(--accent); border-color: #2f6fda; }
+      .btn.disabled { opacity: 0.55; cursor: not-allowed; }
+      h2 { margin: 38px 0 12px; font-size: 15px; letter-spacing: -0.02em; }
+      p, li { color: var(--muted); font-size: 13px; }
+      code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 12px; color: #cfe2f8; }
+      pre { overflow: auto; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(0, 0, 0, 0.24); }
+      pre code { font-size: 11.5px; line-height: 1.7; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 18px 0 0; }
+      .card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+      .card b { display: block; font-size: 12px; margin-bottom: 4px; }
+      .card span { font-size: 11px; color: var(--muted); }
+      .warn { padding: 14px 16px; border: 1px solid rgba(224, 177, 113, 0.28); border-radius: 10px; background: rgba(224, 177, 113, 0.08); font-size: 12px; color: #e0c8a1; }
+      footer { margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 10px; color: #61788e; }
+      footer a { color: #9fc2f7; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/brand/mark.webp" alt="" />
+        <div><b>CoolCloud</b><span>SecureConnect</span></div>
+      </header>
+
+      <div class="kicker">Enterprise network client</div>
+      <h1>One tunnel between<br />your people and <em>your cloud.</em></h1>
+      <p class="lede">
+        SecureConnect is the small desktop app that puts a workstation on your organization's CoolCloud network before it signs in. It wraps OpenVPN, asks for a PIN you choose, can start when the computer starts, and gives your administrator a device to recognize. When the policy requires it, CoolCloud shows <strong>IP NOT AUTHORIZED</strong> until the tunnel is up.
+      </p>
+
+      <div class="actions">
+        <span class="btn primary disabled" title="Point Admin → SecureConnect → Installer URL at your signed installer">Windows · .exe</span>
+        <span class="btn disabled" title="Point Admin → SecureConnect → Installer URL at your signed installer">macOS · .dmg</span>
+        <span class="btn disabled" title="Point Admin → SecureConnect → Installer URL at your signed installer">Linux · .deb</span>
+        <a class="btn" href="/">Back to CoolCloud</a>
+      </div>
+      <p class="warn">
+        Installers are built from the <code>secureconnect/</code> repository in this project. This page never pretends a binary exists: your administrator sets the download URL after signing the package. The client source, build scripts and packaging templates are included.
+      </p>
+
+      <div class="grid">
+        <div class="card"><b>OpenVPN inside</b><span>Your existing OpenVPN server, certificates and routes. No new concentrator required.</span></div>
+        <div class="card"><b>PIN gate</b><span>The PIN is set on first run and checked before every tunnel start.</span></div>
+        <div class="card"><b>Enrollment</b><span>A one-time code becomes a device token; heartbeats tell the admin the tunnel is alive.</span></div>
+        <div class="card"><b>Autostart</b><span>A per-user login item on Windows, macOS and Linux — optional in admin policy.</span></div>
+      </div>
+
+      <h2>1. Administrator: prepare the server</h2>
+      <p>In CoolCloud open <strong>Admin → SecureConnect</strong>. Set the server host and port, paste a complete <code>.ovpn</code> profile (or a CA certificate), add the Enterprise address ranges, and create an enrollment code. Turn on <em>Require SecureConnect</em> only after you have tested one device; loopback stays reachable so the server itself never locks out.</p>
+
+      <h2>2. User: install and enroll</h2>
+      <pre><code># Windows (PowerShell)
+CoolCloud-SecureConnect-Setup.exe
+
+# macOS
+brew install --cask ./CoolCloud-SecureConnect.dmg
+
+# Linux
+sudo apt install ./coolcloud-secureconnect.deb
+
+# or run the CLI directly
+secureconnect setup</code></pre>
+      <p><code>setup</code> asks for the server URL, your CoolCloud username and password, the admin enrollment code, a device name and a PIN. The server verifies the account and code before issuing the profile. The app writes the tunnel profile and a device token under your user config directory, then offers to start at login.</p>
+
+      <h2>3. Start the tunnel</h2>
+      <pre><code>secureconnect connect      # asks for the PIN, starts OpenVPN
+secureconnect status       # shows the public address and tunnel state
+secureconnect disconnect   # stops the tunnel</code></pre>
+      <p>Once the tunnel is up, reload CoolCloud. Your request now arrives from the Enterprise range and the gate disappears.</p>
+
+      <h2>What the server checks</h2>
+      <p>CoolCloud does not trust a browser claim that a VPN is connected. It looks at the address of the actual request. Keep the allowed ranges narrow (for example the VPN pool <code>10.8.0.0/24</code>) and let the tunnel do the rest.</p>
+
+      <footer>
+        CoolCloud SecureConnect · part of the CoolCloud Enterprise suite. OpenVPN is a trademark of OpenVPN Inc.; this client bundles no OpenVPN binaries. Forest wallpaper by <a href="https://unsplash.com/@sebastian_unrau">Sebastian Unrau</a> on Unsplash.
+      </footer>
+    </main>
+  </body>
+</html>

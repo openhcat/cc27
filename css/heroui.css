@@ -1,0 +1,86 @@
+/* HeroUI v3 semantic layer
+   CoolCloud keeps its own palette, but the interface is described with the
+   same semantic roles as HeroUI (background, surface, muted, border, accent,
+   success, warning, danger, field, overlay). Components below never branch on
+   the colour mode: they read these roles and CSS resolves light or dark. */
+
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+
+  --surface: #ffffff;
+  --surface-foreground: var(--text);
+  --surface-secondary: #f6f9fd;
+  --surface-tertiary: #edf3fa;
+
+  --overlay-surface: rgba(255, 255, 255, 0.92);
+  --overlay-foreground: var(--text);
+  /* A dialog scrim, not the page backdrop: --backdrop paints the desktop. */
+  --scrim: rgba(8, 25, 45, 0.42);
+
+  --muted: var(--text-3);
+  --default: #eef3f9;
+  --default-foreground: var(--text);
+
+  --accent-foreground: var(--accent-ink);
+  --success: #1f7a4c;
+  --success-foreground: #ffffff;
+  --warning: #a56a12;
+  --warning-foreground: #ffffff;
+  --danger: #b03a34;
+  --danger-foreground: #ffffff;
+
+  --field-background: #ffffff;
+  --field-foreground: var(--text);
+  --field-placeholder: var(--text-3);
+  --field-border: rgba(16, 52, 86, 0.16);
+
+  --separator: rgba(16, 52, 86, 0.09);
+  --border-secondary: rgba(16, 52, 86, 0.08);
+
+  /* HeroUI shape and elevation scale. */
+  --radius: 0.5rem;
+  --field-radius: calc(var(--radius) * 1.5);
+  --shadow-surface: 0 1px 2px rgba(9, 34, 60, 0.05), 0 12px 30px -26px rgba(9, 34, 60, 0.35);
+  --shadow-overlay: 0 24px 70px -30px rgba(4, 20, 38, 0.55), 0 2px 8px rgba(4, 20, 38, 0.08);
+  --shadow-field: 0 1px 1px rgba(9, 34, 60, 0.04);
+
+  /* The floating product frame. */
+  --frame: rgba(255, 255, 255, 0.68);
+  --frame-strong: rgba(255, 255, 255, 0.88);
+  --frame-border: rgba(16, 52, 86, 0.14);
+  --frame-shadow: 0 40px 120px -48px rgba(5, 26, 48, 0.55), 0 2px 10px rgba(5, 26, 48, 0.08);
+  --chrome: rgba(250, 253, 255, 0.82);
+  --chrome-soft: rgba(255, 255, 255, 0.58);
+
+  --side-w: 238px;
+  --chrome-h: 40px;
+  --frame-gap: 6px;
+}
+
+[data-theme='dark'] {
+  --surface: #0e1d2c;
+  --surface-foreground: var(--text);
+  --surface-secondary: #122436;
+  --surface-tertiary: #172c41;
+
+  --overlay-surface: rgba(13, 28, 43, 0.95);
+  --scrim: rgba(1, 8, 15, 0.68);
+
+  --default: #1a2d41;
+  --field-background: #0c1a28;
+  --field-border: rgba(255, 255, 255, 0.12);
+  --separator: rgba(255, 255, 255, 0.07);
+  --border-secondary: rgba(255, 255, 255, 0.06);
+
+  --frame: rgba(8, 20, 33, 0.72);
+  --frame-strong: rgba(10, 24, 38, 0.9);
+  --frame-border: rgba(150, 195, 235, 0.12);
+  --frame-shadow: 0 46px 130px -46px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --chrome: rgba(11, 25, 40, 0.86);
+  --chrome-soft: rgba(18, 37, 56, 0.72);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 26%, transparent);
+}
