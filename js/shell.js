@@ -327,7 +327,7 @@ function secureConnectGateMarkup(info) {
     : `<a class="btn primary" href="/secureconnect/" target="_blank" rel="noopener"><i class="fa-solid fa-book"></i> SecureConnect setup</a>`;
   return `<div class="sc-gate">
     <div class="sc-gate-card" role="dialog" aria-modal="true" aria-label="SecureConnect required">
-      <img class="sc-gate-logo" src="/brand/mark.webp" alt="" />
+      <img class="sc-gate-logo" src="/cc27/brand/mark.webp" alt="" />
       <div class="sc-gate-kicker">CoolCloud SecureConnect · Network policy</div>
       <h1>IP NOT AUTHORIZED</h1>
       <p>This browser is outside your organization's Enterprise network. Install CoolCloud SecureConnect, sign in with your Enterprise account and start the tunnel before using CoolCloud.</p>
@@ -417,7 +417,7 @@ function shellMarkupV3() {
   const user = state.user;
   const branding = state.branding || {};
   const word = state.server?.name || 'CoolCloud';
-  const mark = branding.logo || '/brand/mark.webp';
+  const mark = branding.logo || '/cc27/brand/mark.webp';
   return `<div class="shell v3 rail" id="shell">
     <aside class="sidebar" id="sidebar" aria-label="Sidebar">
       <button class="brand brand-icon" id="brand" type="button" title="${esc(word)} · Home" aria-label="${esc(
@@ -580,7 +580,7 @@ export function openGuide(force = false) {
   el.className = 'guide-scrim';
   el.innerHTML = `<div class="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title">
     <div class="guide-art">
-      <img src="/brand/mark.webp" alt="" />
+      <img src="/cc27/brand/mark.webp" alt="" />
       <span class="guide-kicker">Welcome to ${esc(state.server?.organization?.name || state.server?.name || 'CoolCloud')}</span>
       <h1 id="guide-title">A calmer place to get work done.</h1>
       <p>One workspace for files, meetings, docs and the work between them. Here are the four things worth knowing first.</p>
@@ -676,7 +676,7 @@ export function refreshBrand() {
   const brand = document.getElementById('brand');
   if (brand) {
     if (document.getElementById('shell')?.classList.contains('v3')) {
-      const logo = state.branding?.logo || '/brand/mark.webp';
+      const logo = state.branding?.logo || '/cc27/brand/mark.webp';
       const image = brand.querySelector('img');
       const title = brand.querySelector('b');
       if (image) image.src = logo;

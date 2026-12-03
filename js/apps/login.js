@@ -12,7 +12,7 @@ export function renderLogin(root, onSuccess) {
   root.innerHTML = `<div class="login-wrap ${branding.loginBackground ? 'custom-login' : ''}"${branding.loginBackground ? ` style="--login-bg:url('${esc(branding.loginBackground)}')"` : ''}>
     <aside class="login-aside">
       <div class="brand login-brand">
-        <img class="login-mark" src="${esc(branding.logo || '/brand/mark.webp')}" alt="" />
+        <img class="login-mark" src="${esc(branding.logo || '/cc27/brand/mark.webp')}" alt="" />
         <span class="login-brand-text"><b>${esc(name)}</b></span>
       </div>
       <div class="stack-6">

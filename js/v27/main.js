@@ -317,7 +317,7 @@ function openAppMenu() {
   menuEl.setAttribute('role', 'dialog');
   menuEl.setAttribute('aria-label', 'Apps');
   menuEl.innerHTML = `<div class="v27-menu-head">
-      <img src="${esc(state.branding?.logo || '/brand/mark.webp')}" alt="" />
+      <img src="${esc(state.branding?.logo || '/cc27/brand/mark.webp')}" alt="" />
       <div class="grow" style="min-width:0"><b>${esc(state.server?.name || 'CoolCloud')}</b><span>27 beta · ${state.apps.length} apps installed</span></div>
       <span class="v27-tag new">2027</span>
     </div>
@@ -1026,7 +1026,7 @@ async function signOut() {
 
 function shellMarkup() {
   const user = state.user || {};
-  const logo = state.branding?.logo || '/brand/mark.webp';
+  const logo = state.branding?.logo || '/cc27/brand/mark.webp';
   return `<div class="v27" id="v27">
     <aside class="v27-side" aria-label="App navigation">
       <div class="v27-brandrow">
